@@ -73,6 +73,8 @@ export interface ArticleDetail extends ArticleSummary {
   spotifyUrl: string | null;
   soundcloudUrl: string | null;
   youtubeUrl: string | null;
+  // Optional until the API returns it (older ServerHeat builds omit the field).
+  youtubeUrl2?: string | null;
   articleTags: { tag: { id: number; name: string; slug: string } }[];
   galleryImages: { media: { id: number; sourceUrl: string; altText: string | null } }[];
 }
@@ -174,6 +176,7 @@ export interface ArticleWriteInput {
   spotifyUrl?: string | null;
   soundcloudUrl?: string | null;
   youtubeUrl?: string | null;
+  youtubeUrl2?: string | null;
   isFeatured?: boolean;
   featuredOrder?: number | null;
   editorialTypes?: string[];

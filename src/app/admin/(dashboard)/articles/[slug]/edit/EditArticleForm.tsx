@@ -218,6 +218,19 @@ export function EditArticleForm({
             defaultValue={article.youtubeUrl ?? ''}
           />
         </div>
+        <div>
+          <label htmlFor="youtubeUrl2" className="mb-1 block text-xs text-neutral-600">
+            Second YouTube Link (optional)
+          </label>
+          <input
+            id="youtubeUrl2"
+            name="youtubeUrl2"
+            type="url"
+            placeholder="https://www.youtube.com/watch?v=..."
+            className={inputClass}
+            defaultValue={article.youtubeUrl2 ?? ''}
+          />
+        </div>
         <p className="text-xs text-neutral-500">
           Track/video, album/playlist links -- each shows as an embedded player on the article page.
         </p>

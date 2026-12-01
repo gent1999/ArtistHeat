@@ -128,7 +128,10 @@ export default async function ArticlePage({ params }: Props) {
   const readingTime = estimateReadingTimeMinutes(article.content);
   const spotifyEmbedUrl = parseSpotifyEmbedUrl(article.spotifyUrl);
   const soundcloudEmbedUrl = buildSoundcloudEmbedUrl(article.soundcloudUrl);
-  const youtubeEmbedUrl = parseYoutubeEmbedUrl(article.youtubeUrl);
+  // Up to two YouTube videos, shown stacked in this order.
+  const youtubeEmbedUrls = [article.youtubeUrl, article.youtubeUrl2]
+    .map((url) => parseYoutubeEmbedUrl(url))
+    .filter((url): url is string => Boolean(url));
   // Gating here (not inside AdColumn) keeps "is there anything to put in the
   // left column" decided in one place -- when there's nothing to show, the
   // grid collapses to 2 columns instead of reserving an empty 320px gutter.
@@ -231,19 +234,19 @@ export default async function ArticlePage({ params }: Props) {
             </div>
           ) : null}
 
-          {youtubeEmbedUrl ? (
-            <div className="mt-10 aspect-video w-full">
+          {youtubeEmbedUrls.map((embedUrl, index) => (
+            <div key={embedUrl + index} className="mt-10 aspect-video w-full">
               <iframe
-                src={youtubeEmbedUrl}
+                src={embedUrl}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 loading="lazy"
-                title="YouTube video"
+                title={youtubeEmbedUrls.length > 1 ? `YouTube video ${index + 1}` : 'YouTube video'}
               />
             </div>
-          ) : null}
+          ))}
 
           {article.galleryImages.length > 0 ? (
             <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
