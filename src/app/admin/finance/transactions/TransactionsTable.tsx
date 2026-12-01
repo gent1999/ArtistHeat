@@ -65,7 +65,8 @@ export function TransactionsTable({ transactions, sources }: { transactions: Fin
                   >
                     <td className="py-2 whitespace-nowrap">{formatShortDate(tx.date)}</td>
                     <td className="py-2">{KIND_LABELS[tx.kind]}</td>
-                    <td className="py-2">{tx.source_name ?? '--'}</td>
+                    {/* Expenses have no revenue source; their "source" is the vendor typed in the form. */}
+                    <td className="py-2">{tx.source_name ?? tx.vendor ?? '--'}</td>
                     <td className="max-w-[220px] truncate py-2">{tx.description}</td>
                     <td className={`py-2 text-right font-bold tabular-nums ${KIND_COLORS[tx.kind]}`}>{formatSignedMoney(tx.amount)}</td>
                     <td className="py-2">{tx.payment_status ? <StatusBadge status={tx.payment_status} /> : '--'}</td>
