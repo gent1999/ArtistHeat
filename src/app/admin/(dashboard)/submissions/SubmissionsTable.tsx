@@ -11,6 +11,7 @@ const FILTERS: Filter[] = ['all', 'pending', 'approved', 'rejected'];
 
 const typeStyle: Record<string, string> = {
   priority: 'bg-red-100 text-red-700',
+  bundle: 'bg-amber-100 text-amber-800',
   free: 'bg-neutral-100 text-neutral-600',
 };
 
@@ -19,6 +20,11 @@ const statusStyle: Record<string, string> = {
   approved: 'bg-green-100 text-green-700',
   rejected: 'bg-neutral-200 text-neutral-500',
 };
+
+function typeLabel(type: MusicSubmission['submissionType']) {
+  if (type === 'bundle') return '🎬 Double Feature';
+  return type === 'priority' ? '💰 Paid' : '🆓 Free';
+}
 
 function fmtPrice(cents: number) {
   return `$${(cents / 100).toFixed(2)}`;
@@ -89,7 +95,7 @@ export function SubmissionsTable({ submissions }: { submissions: MusicSubmission
                 </td>
                 <td className="py-2">
                   <span className={`px-2 py-0.5 text-xs font-semibold uppercase ${typeStyle[s.submissionType]}`}>
-                    {s.submissionType === 'priority' ? '💰 Paid' : '🆓 Free'}
+                    {typeLabel(s.submissionType)}
                   </span>
                 </td>
                 <td className="py-2 font-mono text-xs">{fmtPrice(s.paymentAmount)}</td>
@@ -120,7 +126,7 @@ export function SubmissionsTable({ submissions }: { submissions: MusicSubmission
             <div className="space-y-4 px-5 py-4">
               <div className="flex flex-wrap gap-2">
                 <span className={`px-2 py-1 text-xs font-semibold uppercase ${typeStyle[selected.submissionType]}`}>
-                  {selected.submissionType === 'priority' ? '💰 Paid' : '🆓 Free'}
+                  {typeLabel(selected.submissionType)}
                 </span>
                 <span className={`px-2 py-1 text-xs font-semibold uppercase ${statusStyle[selected.submissionStatus]}`}>{selected.submissionStatus}</span>
               </div>
@@ -164,6 +170,20 @@ export function SubmissionsTable({ submissions }: { submissions: MusicSubmission
                   </a>
                 ) : null}
               </div>
+
+              {selected.submissionType === 'bundle' ? (
+                // Double Feature Bundle: this is the ArtistHeat half; the Cry808
+                // half is managed separately in the Cry808 admin.
+                <div className="border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
+                  <p className="font-semibold uppercase tracking-wide">🎬 Double Feature Bundle</p>
+                  <p className="mt-1">
+                    One $10 payment covers this ArtistHeat article ($5 recorded here) and Cry808 submission{' '}
+                    <span className="font-semibold">#{selected.bundlePartnerId != null ? String(selected.bundlePartnerId) : '?'}</span> ($5 recorded there).
+                    Approve and write this one here; the Cry808 article is completed in the Cry808 admin.
+                  </p>
+                  {selected.bundleRef ? <p className="mt-1 break-all text-amber-700/70">Bundle {selected.bundleRef}</p> : null}
+                </div>
+              ) : null}
 
               <div className="border border-neutral-200 p-3 text-xs">
                 <div className="flex justify-between py-0.5">

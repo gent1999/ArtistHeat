@@ -350,10 +350,13 @@ export interface MusicSubmission {
   soundcloudUrl: string | null;
   appleMusicUrl: string | null;
   imageUrl: string | null;
-  submissionType: 'free' | 'priority';
+  submissionType: 'free' | 'priority' | 'bundle';
   paymentAmount: number;
   paymentId: string | null;
   stripeSessionId: string | null;
+  // Double Feature Bundle only: shared reference + the matching Cry808 submission id.
+  bundleRef?: string | null;
+  bundlePartnerId?: number | string | null;
   paymentStatus: string;
   submissionStatus: 'pending' | 'approved' | 'rejected';
   createdAt: string;
