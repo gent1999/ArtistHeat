@@ -36,11 +36,13 @@ export default async function FinanceOverviewPage({ searchParams }: Props) {
     <div className="flex flex-col gap-6">
       <FinancePageHeader title="Finance" actions={<AddTransactionModal sources={sources} />} />
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {/* Lifetime Profit includes acquisitions; "Expenses" is operating expenses only. */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <KpiCard label="Lifetime Profit" value={formatMoney(summary.lifetimeProfit)} primary />
         <KpiCard label="Gross Income" value={formatMoney(summary.totalGrossRevenue)} />
         <KpiCard label="Net Revenue" value={formatMoney(summary.totalNetRevenue)} />
-        <KpiCard label="Expenses" value={formatMoney(summary.totalExpenses)} />
+        <KpiCard label="Expenses" value={formatMoney(summary.operatingExpenses)} />
+        <KpiCard label="Acquisitions" value={formatMoney(summary.acquisitions)} />
         <KpiCard
           label="This Month"
           value={formatSignedMoney(summary.currentMonthProfit)}
@@ -54,7 +56,7 @@ export default async function FinanceOverviewPage({ searchParams }: Props) {
             title="Monthly Overview"
             right={<MonthlyRangeSelect range={trendData.range} availableYears={trendData.availableYears} />}
           >
-            <MonthlyFinanceChart data={trendData.trend} />
+            <MonthlyFinanceChart data={trendData.trend} acquisitions={trendData.acquisitions ?? []} />
           </Panel>
 
           <Panel title="Revenue by Source">

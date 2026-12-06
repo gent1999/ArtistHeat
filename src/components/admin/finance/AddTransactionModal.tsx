@@ -234,6 +234,7 @@ export function AddTransactionModal({
                         <option value="software">Software</option>
                         <option value="ads">Ads</option>
                         <option value="other">Other</option>
+                        <option value="acquisition">Acquisition</option>
                       </select>
                     </div>
                     <div>

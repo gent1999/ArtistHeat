@@ -194,7 +194,8 @@ export type FeeType = 'none' | 'percentage' | 'fixed';
 export type SourceStatus = 'active' | 'pending' | 'inactive';
 export type RevenuePaymentStatus = 'pending' | 'paid' | 'cancelled';
 export type FinancePayoutStatus = 'not_ready' | 'ready_for_payout' | 'paid_out';
-export type ExpenseCategory = 'domain' | 'hosting' | 'software' | 'ads' | 'other';
+// 'acquisition' = buying a site/brand: in lifetime totals, kept apart from operating expenses.
+export type ExpenseCategory = 'domain' | 'hosting' | 'software' | 'ads' | 'other' | 'acquisition';
 export type BillingCycle = 'one_time' | 'monthly' | 'yearly';
 export type ExpensePaymentStatus = 'paid' | 'pending';
 
@@ -264,7 +265,10 @@ export interface FinanceSummary {
   totalNetRevenue: number;
   paidRevenue: number;
   pendingRevenue: number;
+  /** Operating expenses + acquisitions (lifetime). */
   totalExpenses: number;
+  operatingExpenses: number;
+  acquisitions: number;
   lifetimeProfit: number;
   currentMonthRevenue: number;
   lastMonthRevenue: number;
@@ -282,8 +286,21 @@ export interface FinanceSummary {
   upcomingRenewals: { id: number; name: string; amount: number; renewalDate: string; daysUntil: number }[];
 }
 
+export interface FinanceAcquisition {
+  id: number;
+  /** YYYY-MM-DD */
+  date: string;
+  /** YYYY-MM, matches a trend row's `month` */
+  month: string;
+  amount: number;
+  name: string;
+  vendor: string | null;
+}
+
 export interface FinanceMonthlyTrend {
-  trend: { month: string; label: string; revenue: number; expenses: number; profit: number }[];
+  /** `expenses` = operating expenses only; `acquisitions` = that month's acquisitions. */
+  trend: { month: string; label: string; revenue: number; expenses: number; acquisitions: number; profit: number }[];
+  acquisitions: FinanceAcquisition[];
   availableYears: number[];
   range: string;
 }
