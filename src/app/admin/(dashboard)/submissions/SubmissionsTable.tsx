@@ -75,34 +75,35 @@ export function SubmissionsTable({ submissions }: { submissions: MusicSubmission
       {filtered.length === 0 ? (
         <p className="text-sm text-neutral-500">{submissions.length === 0 ? 'No submissions yet.' : 'No results.'}</p>
       ) : (
+        <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-neutral-200 text-neutral-500">
-              <th className="py-2 font-medium">Artist / Title</th>
-              <th className="py-2 font-medium">Type</th>
-              <th className="py-2 font-medium">Amount</th>
-              <th className="py-2 font-medium">Status</th>
-              <th className="py-2 font-medium">Submitted</th>
+              <th className="py-2 pr-3 font-medium">Artist / Title</th>
+              <th className="py-2 pr-3 font-medium">Type</th>
+              <th className="py-2 pr-3 font-medium">Amount</th>
+              <th className="py-2 pr-3 font-medium">Status</th>
+              <th className="hidden py-2 pr-3 font-medium sm:table-cell">Submitted</th>
               <th className="py-2 font-medium"></th>
             </tr>
           </thead>
           <tbody>
             {filtered.map((s) => (
               <tr key={s.id} className="border-b border-neutral-100">
-                <td className="py-2">
+                <td className="py-2 pr-3">
                   <div className="font-medium text-neutral-900">{s.artistName}</div>
                   <div className="text-xs text-neutral-500">&ldquo;{s.title}&rdquo;</div>
                 </td>
-                <td className="py-2">
+                <td className="py-2 pr-3">
                   <span className={`px-2 py-0.5 text-xs font-semibold uppercase ${typeStyle[s.submissionType]}`}>
                     {typeLabel(s.submissionType)}
                   </span>
                 </td>
-                <td className="py-2 font-mono text-xs">{fmtPrice(s.paymentAmount)}</td>
-                <td className="py-2">
+                <td className="py-2 pr-3 font-mono text-xs">{fmtPrice(s.paymentAmount)}</td>
+                <td className="py-2 pr-3">
                   <span className={`px-2 py-0.5 text-xs font-semibold uppercase ${statusStyle[s.submissionStatus]}`}>{s.submissionStatus}</span>
                 </td>
-                <td className="py-2 text-xs text-neutral-600">{formatDate(s.createdAt)}</td>
+                <td className="hidden py-2 pr-3 text-xs text-neutral-600 sm:table-cell">{formatDate(s.createdAt)}</td>
                 <td className="py-2 text-right">
                   <button onClick={() => setSelected(s)} className="text-xs font-semibold text-red-600 hover:underline">
                     Details
@@ -112,6 +113,7 @@ export function SubmissionsTable({ submissions }: { submissions: MusicSubmission
             ))}
           </tbody>
         </table>
+        </div>
       )}
 
       {selected ? (

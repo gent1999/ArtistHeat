@@ -12,12 +12,13 @@ export default async function AdminArticlesPage() {
   return (
     <div>
       <h1 className="mb-4 text-2xl font-bold">Articles</h1>
+      <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b border-neutral-200 text-neutral-500">
             <th className="py-2 font-medium">Title</th>
             <th className="py-2 font-medium">Status</th>
-            <th className="py-2 font-medium">Author</th>
+            <th className="hidden py-2 font-medium sm:table-cell">Author</th>
             {isAdmin ? <th className="py-2 text-right font-medium">Featured</th> : null}
             {isAdmin ? <th className="py-2 text-right font-medium">Edit</th> : null}
             {isAdmin ? <th className="py-2 text-right font-medium">Delete</th> : null}
@@ -42,7 +43,7 @@ export default async function AdminArticlesPage() {
                   {article.status}
                 </span>
               </td>
-              <td className="py-2 text-neutral-600">
+              <td className="hidden py-2 text-neutral-600 sm:table-cell">
                 {article.author?.name ?? '—'}
                 {article.publishedByAdmin ? (
                   <div className="text-xs text-neutral-400">posted by {article.publishedByAdmin.email}</div>
@@ -74,6 +75,7 @@ export default async function AdminArticlesPage() {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

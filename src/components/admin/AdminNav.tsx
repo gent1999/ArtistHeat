@@ -7,11 +7,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   return <p className="mt-6 mb-1 px-3 text-[10px] font-bold tracking-widest text-neutral-400 uppercase">{children}</p>;
 }
 
-// Shared between the main dashboard shell ((dashboard)/layout.tsx) and the
-// Finance section's own shell (finance/layout.tsx) -- Finance needs its own
-// layout so its sidebar can go `hidden lg:flex` on mobile without touching
-// this nav for every other admin page, but the nav content itself (this
-// component) is the single source of truth for both.
+// Shared by the (dashboard) and finance layouts (both render it inside AdminShell).
 export function AdminNav({ isAdmin, articleCount }: { isAdmin: boolean; articleCount: number }) {
   return (
     <nav className="flex-1 overflow-y-auto px-2 pb-4">

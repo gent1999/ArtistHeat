@@ -1,33 +1,29 @@
-import Link from 'next/link';
 import { requireAdminSession } from '@/lib/admin-session';
 import { AdminNav } from '@/components/admin/AdminNav';
+import { AdminShell } from '@/components/admin/AdminShell';
+import { AdminSidebarBrand } from '@/components/admin/AdminSidebarBrand';
 import { AdminSidebarFooter } from '@/components/admin/AdminSidebarFooter';
 
 export default async function AdminDashboardLayout({ children }: { children: React.ReactNode }) {
   const { adminName, adminEmail, isAdmin, articleCount } = await requireAdminSession();
 
   return (
-    <div className="flex h-screen overflow-hidden">
-      <aside className="flex h-screen w-60 shrink-0 flex-col border-r border-neutral-200 bg-white">
-        <Link href="/admin" className="flex shrink-0 items-center gap-2 border-b border-neutral-200 px-4 py-4">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="ArtistHeat" className="h-8 w-auto" />
-          <span className="text-[10px] font-bold tracking-widest text-neutral-400 uppercase">Command Center</span>
-        </Link>
-
-        <AdminNav isAdmin={isAdmin} articleCount={articleCount} />
-        <AdminSidebarFooter adminName={adminName} adminEmail={adminEmail} />
-      </aside>
-
-      <div className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex shrink-0 items-center justify-between border-b border-neutral-200 bg-white px-6 py-2 text-xs font-medium text-neutral-500">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 bg-red-600" />
-            {articleCount} articles
-          </span>
-        </header>
-        <main className="flex-1 overflow-y-auto bg-neutral-50 p-6">{children}</main>
-      </div>
-    </div>
+    <AdminShell
+      sidebar={
+        <>
+          <AdminSidebarBrand />
+          <AdminNav isAdmin={isAdmin} articleCount={articleCount} />
+          <AdminSidebarFooter adminName={adminName} adminEmail={adminEmail} />
+        </>
+      }
+      header={
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-1.5 w-1.5 bg-red-600" />
+          {articleCount} articles
+        </span>
+      }
+    >
+      {children}
+    </AdminShell>
   );
 }
