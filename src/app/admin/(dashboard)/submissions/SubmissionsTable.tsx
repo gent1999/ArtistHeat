@@ -21,7 +21,11 @@ const statusStyle: Record<string, string> = {
   rejected: 'bg-neutral-200 text-neutral-500',
 };
 
-function typeLabel(type: MusicSubmission['submissionType']) {
+// Bundles sold on PluggPress: the reference prefix says which one (ServerHeat lib/bundle.ts).
+const isCompletePress = (s: MusicSubmission) => s.submissionType === 'bundle' && /^cp_/.test(s.bundleRef ?? '');
+
+function typeLabel(type: MusicSubmission['submissionType'], s?: MusicSubmission) {
+  if (s && isCompletePress(s)) return '📰 Complete Press';
   if (type === 'bundle') return '🎬 Double Feature';
   return type === 'priority' ? '💰 Paid' : '🆓 Free';
 }
@@ -96,7 +100,7 @@ export function SubmissionsTable({ submissions }: { submissions: MusicSubmission
                 </td>
                 <td className="py-2 pr-3">
                   <span className={`px-2 py-0.5 text-xs font-semibold uppercase ${typeStyle[s.submissionType]}`}>
-                    {typeLabel(s.submissionType)}
+                    {typeLabel(s.submissionType, s)}
                   </span>
                 </td>
                 <td className="py-2 pr-3 font-mono text-xs">{fmtPrice(s.paymentAmount)}</td>
@@ -128,7 +132,7 @@ export function SubmissionsTable({ submissions }: { submissions: MusicSubmission
             <div className="space-y-4 px-5 py-4">
               <div className="flex flex-wrap gap-2">
                 <span className={`px-2 py-1 text-xs font-semibold uppercase ${typeStyle[selected.submissionType]}`}>
-                  {typeLabel(selected.submissionType)}
+                  {typeLabel(selected.submissionType, selected)}
                 </span>
                 <span className={`px-2 py-1 text-xs font-semibold uppercase ${statusStyle[selected.submissionStatus]}`}>{selected.submissionStatus}</span>
               </div>
@@ -173,7 +177,17 @@ export function SubmissionsTable({ submissions }: { submissions: MusicSubmission
                 ) : null}
               </div>
 
-              {selected.submissionType === 'bundle' ? (
+              {isCompletePress(selected) ? (
+                <div className="border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
+                  <p className="font-semibold uppercase tracking-wide">📰 Complete Press Bundle</p>
+                  <p className="mt-1">
+                    One $15 payment (+ tax) covers this ArtistHeat article ($5 recorded here), Cry808 submission{' '}
+                    <span className="font-semibold">#{selected.bundlePartnerId != null ? String(selected.bundlePartnerId) : '?'}</span> ($5 there) and a
+                    Genius lyrics page ($5, PluggPress admin → Genius). Approve and write this one here; the other two are completed in their own admins.
+                  </p>
+                  {selected.bundleRef ? <p className="mt-1 break-all text-amber-700/70">Bundle {selected.bundleRef}</p> : null}
+                </div>
+              ) : selected.submissionType === 'bundle' ? (
                 // Double Feature Bundle: this is the ArtistHeat half; the Cry808
                 // half is managed separately in the Cry808 admin.
                 <div className="border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
